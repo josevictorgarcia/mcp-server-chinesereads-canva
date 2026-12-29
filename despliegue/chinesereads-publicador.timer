@@ -1,11 +1,15 @@
 [Unit]
-Description=Publicacion diaria de chinesereads a las 20:00 hora espanola
+Description=Publicacion de chinesereads: lunes y jueves 20:00 hora espanola
 
 [Timer]
 # El cron de Debian/Ubuntu NO entiende CRON_TZ (eso es de cronie), y el
 # servidor va en UTC: con cron, el horario de verano desplazaria la hora una
 # hora dos veces al ano. systemd si admite la zona en OnCalendar.
-OnCalendar=*-*-* 20:00:00 Europe/Madrid
+# TOPE DE RITMO: el publicador saca UN post por disparo, asi que dos
+# disparos por semana = como mucho dos posts por semana. El lunes sale el
+# post que el generador prepara a las 19:00; el jueves es el reintento si
+# el lunes fallo, o la salida de un post extra encolado a mano.
+OnCalendar=Mon,Thu *-*-* 20:00:00 Europe/Madrid
 # Si el servidor estuvo apagado a esa hora, se ejecuta al arrancar.
 Persistent=true
 # Reparte el arranque unos minutos para no clavar siempre el mismo segundo.

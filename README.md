@@ -4,7 +4,7 @@ Pides *"5 palabras en chino sobre deportes"* y sale un carrusel nuevo de 5
 slides en tu cuenta de Canva, con la plantilla intacta y sin repetir palabras
 recientes.
 
-Y no se queda ahí: el post se publica solo en Instagram a las 20:00 (TikTok
+Y no se queda ahí: el post se publica solo en Instagram los lunes a las 20:00 (TikTok
 está preparado pero en pausa: TikTok no aprueba apps de uso propio; ver
 [docs/tiktok.md](docs/tiktok.md)).
 
@@ -260,10 +260,11 @@ Si la carpeta está vacía, el post sale sin cierre y se avisa en el resumen.
 ## Publicación automática (Instagram y TikTok)
 
 Los posts no se quedan en Canva: se publican solos. `publicacion/publicador.py` (sin MCP
-y sin dependencias) vive en el VPS de chinesereads.com y, cada día a las
+y sin dependencias) vive en el VPS de chinesereads.com y, los lunes y jueves a las
 20:00 hora española, publica el post más antiguo de la cola por las APIs
-oficiales de Meta y TikTok. Un segundo temporizador a las 19:00 genera el
-post del día **solo si la cola está vacía**, como red de seguridad para
+oficiales de Meta y TikTok (uno por disparo: como mucho dos por semana).
+Un segundo temporizador, los lunes a las 19:00, genera el
+post de la semana **solo si la cola está vacía**, como red de seguridad para
 cuando no enciendes el ordenador.
 
 Montar todo esto en un servidor nuevo es un solo comando:
@@ -314,7 +315,7 @@ Si el ordenador muere o borras esta carpeta, esto es lo que pasa:
   los tokens de Instagram/TikTok de `publicacion_config.json` (se regeneran
   en los paneles de Meta y TikTok), aunque una copia privada de ese fichero
   ahorra el trámite. Ojo: la copia viva del publicador es la del **VPS** —
-  si muere el Mac, la publicación diaria ni se entera.
+  si muere el Mac, la publicación ni se entera.
 - **Lo ÚNICO que se pierde de verdad**: `historial.json` (unos KB). Los
   posts futuros seguirían funcionando, pero la memoria anti-repetición se
   vacía: podrías repetir palabras, temas o portadas sin aviso, y pierdes la

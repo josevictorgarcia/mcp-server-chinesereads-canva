@@ -11,10 +11,13 @@ La arquitectura y las decisiones de fondo. El montaje del servidor está en
 
 **Cola + temporizadores.** Cuando generas un post, además de descargarse
 las imágenes se escribe un `meta.json` con la descripción y los hashtags ya
-decididos, y la carpeta viaja por `rsync` a una cola en el servidor. Cada
-día a las **20:00** (hora española) se ejecuta `publicacion/publicador.py publicar`, que
+decididos, y la carpeta viaja por `rsync` a una cola en el servidor. Los
+**lunes y jueves a las 20:00** (hora española) se ejecuta `publicacion/publicador.py publicar`, que
 coge el post **más antiguo** de la cola, lo publica en Instagram y TikTok
-con las APIs oficiales, y lo archiva.
+con las APIs oficiales, y lo archiva. Un post por disparo: el ritmo es de
+**uno por semana, dos como mucho** (el jueves solo sale algo si el lunes
+falló o si has encolado un post extra a mano). Para cambiarlo, edita
+`OnCalendar` en `despliegue/chinesereads-{publicador,generador}.timer`.
 
 Esto **no va por MCP**, y la distinción importa: MCP es la interfaz entre un
 modelo y sus herramientas, y en el servidor no hay ningún modelo corriendo
@@ -22,13 +25,13 @@ cuando se publica — solo un script de Python sin dependencias que ejecuta
 decisiones ya tomadas. La parte "inteligente" (elegir palabras, redactar la
 caption) ocurre al generar el post; el servidor solo aprieta el botón.
 
-Consecuencia del modelo de cola: **el post de mañana se genera hoy**. Si
-mantienes 3-5 posts en la cola, puedes estar una semana sin encender el
-ordenador y la cuenta sigue publicando a diario.
+Consecuencia del modelo de cola: **el post se genera antes de publicarse**. Si
+mantienes 3-5 posts en la cola, puedes estar semanas sin encender el
+ordenador y la cuenta sigue publicando.
 
-¿Y si la cola se vacía? A las **19:00** se ejecuta `generacion/generacion_autonoma.sh`,
+¿Y si la cola se vacía? Los **lunes a las 19:00** se ejecuta `generacion/generacion_autonoma.sh`,
 que comprueba la cola y **solo si está vacía** arranca Claude Code en el
-propio servidor para generar el post del día y encolarlo. Tus posts siempre
+propio servidor para generar el post de la semana y encolarlo. Tus posts siempre
 tienen prioridad: si generaste algo, el bot ni se despierta.
 
 ## Por qué systemd y no cron
@@ -36,7 +39,7 @@ tienen prioridad: si generaste algo, el bot ni se despierta.
 El cron de Debian/Ubuntu **ignora `CRON_TZ`** (esa variable es de cronie, el
 cron de RedHat) y el servidor va en UTC: con cron, "las 20:00" se
 desplazarían una hora dos veces al año con el cambio de horario. systemd sí
-entiende `OnCalendar=*-*-* 20:00:00 Europe/Madrid`. Ventaja extra: no toca
+entiende `OnCalendar=Mon,Thu *-*-* 20:00:00 Europe/Madrid`. Ventaja extra: no toca
 el `crontab` existente, donde vive el backup diario de la base de datos de
 la web.
 
@@ -175,8 +178,8 @@ python3 publicacion/publicador.py publicar --dry-run   # simula: caption, URLs, 
 python3 publicacion/publicador.py publicar --solo instagram   # (o --solo tiktok)
 ```
 
-Si una red falla y la otra no, el post se queda en la cola y al día
-siguiente **solo se reintenta la que falló** — no se duplica la publicada.
+Si una red falla y la otra no, el post se queda en la cola y en el
+siguiente disparo **solo se reintenta la que falló** — no se duplica la publicada.
 Pero una red que falla siempre no puede bloquear la cola eternamente: tras
 **3 intentos** se da por perdida, se anota en el log y el post se archiva
 igualmente para dejar paso a los siguientes.

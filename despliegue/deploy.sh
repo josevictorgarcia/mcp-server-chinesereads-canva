@@ -14,7 +14,7 @@
 #   1. Crea el usuario sin privilegios que ejecutará todo.
 #   2. Clona el repo en su home y prepara el entorno de Python.
 #   3. Publica la carpeta de la cola por HTTPS a través del Caddy de la web.
-#   4. Instala las unidades de systemd (publicar 20:00, generar 19:00).
+#   4. Instala las unidades de systemd (publicar lun y jue 20:00, generar lun 19:00).
 #   5. Deja plantillas vacías para los secretos y explica qué falta.
 #
 # Lo que este script NO hace, porque son credenciales y se ponen a mano
@@ -110,7 +110,7 @@ else
 fi
 
 # ────────────────────────────────────────────────────────── 4. systemd
-log "4/5 Temporizadores (publicar 20:00, generar 19:00, hora española)"
+log "4/5 Temporizadores (publicar lun y jue 20:00, generar lun 19:00, hora española)"
 for unidad in chinesereads-publicador chinesereads-generador; do
     for ext in service timer; do
         sed -e "s#/home/chinesereads/publicador#${DESTINO}#g" \

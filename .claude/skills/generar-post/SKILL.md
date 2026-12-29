@@ -312,13 +312,13 @@ y dilo en el resumen.
    (portada primero) y la caption y hashtags exactos. Es su única
    oportunidad de revisarlo: la API de Instagram no crea borradores.
 
-El post sale a las 20:00 (hora española) del primer día en que sea el más
-antiguo de la cola. Para retenerlo, `no_publicar_antes_de` en el meta.json.
+El post sale a las 20:00 (hora española) del primer lunes o jueves en que
+sea el más antiguo de la cola. Para retenerlo, `no_publicar_antes_de` en el meta.json.
 
 ## 11. Al terminar
 
 Resume en pocas líneas: plantilla, tema, N, ángulo, carpeta local y cuándo
-saldrá (posición en la cola × 1 post/día a las 20:00). Recuerda que la
+saldrá (posición en la cola × 1 post por disparo; lunes y jueves a las 20:00). Recuerda que la
 sustitución de texto puede descuadrar un salto de línea que tú no ves, y que
 la portada de IA la filtraste tú pero la última palabra sobre si representa
 a la cuenta es suya: sigue a tiempo de retocar en Canva y reexportar antes

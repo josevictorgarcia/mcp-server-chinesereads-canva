@@ -77,7 +77,7 @@ duplicar y editar en Canva, exportar, portada, slide final, registrar en el
 historial, encolar en el servidor y resumir.
 
 Al final te enseña las imágenes y la caption exacta. El post se publicará a
-las 20:00 del primer día en que sea el más antiguo de la cola; si quieres
+las 20:00 del primer lunes o jueves en que sea el más antiguo de la cola; si quieres
 retenerlo, se le pone `no_publicar_antes_de`.
 
 ## Después de tocar `catalogo/servidor_catalogo.py`

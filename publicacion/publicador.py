@@ -2,7 +2,7 @@
 """Publicador automático de posts en Instagram y TikTok.
 
 Script independiente: sin MCP, sin dependencias externas (solo stdlib).
-Pensado para correr en el VPS con un temporizador diario de systemd. Lee la cola de posts
+Pensado para correr en el VPS con un temporizador de systemd (lunes y jueves). Lee la cola de posts
 (carpetas con las imágenes + un meta.json), publica el más antiguo en las
 redes configuradas y lo archiva en publicados/.
 

@@ -84,8 +84,8 @@ solo lectura. **Si tu servidor nuevo no tiene esa web**, el script lo avisa
 y tendrás que publicar la carpeta de otro modo (cualquier servidor web
 apuntando a `cola/` sirve) y ajustar `base_url_publica`.
 
-**4. Instala los temporizadores** de systemd: publicar a las 20:00 y
-generar a las 19:00, hora española. El de generación queda desactivado
+**4. Instala los temporizadores** de systemd: publicar lunes y jueves a las 20:00 y
+generar los lunes a las 19:00, hora española. El de generación queda desactivado
 hasta que exista el token de Claude, para no llenar el journal de errores.
 
 **5. Deja las plantillas de configuración** y explica qué falta.
@@ -168,8 +168,8 @@ permisos 600; los marcados con 🌐 son lo único accesible desde internet.
 /etc/
 ├── 🔒 chinesereads-generador.env          ← token de Claude (de root, no del usuario)
 └── systemd/system/
-    ├── chinesereads-publicador.{service,timer}   ← 20:00 hora española
-    └── chinesereads-generador.{service,timer}    ← 19:00 hora española
+    ├── chinesereads-publicador.{service,timer}   ← lunes y jueves 20:00, hora española
+    └── chinesereads-generador.{service,timer}    ← lunes 19:00, hora española
 ```
 
 Lo importante de este dibujo: **los tres secretos del proyecto están un
@@ -211,7 +211,7 @@ sola sesión, y la última que autoriza gana.
 
 **La sesión que manda es la del VPS.** Si necesitas Canva en el Mac para algo
 puntual, cuenta con que después hay que reautorizar el servidor — y hazlo
-antes de las 19:00, que es cuando genera.
+antes del lunes a las 19:00, que es cuando genera.
 
 El OAuth **debe hacerse con el usuario del servicio** (`chinesereads`):
 copiar las credenciales de otro usuario caduca a las pocas horas y deja la
